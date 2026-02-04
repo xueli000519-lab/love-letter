@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>System Alert</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: black;
+      color: #00ff00;
+      font-family: monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #container {
+      text-align: center;
+      max-width: 600px;
+    }
+
+    .bar {
+      width: 100%;
+      background: #003300;
+      margin-top: 20px;
+    }
+
+    .progress {
+      width: 0%;
+      height: 20px;
+      background: #00ff00;
+      transition: width 0.3s;
+    }
+
+    .love {
+      display: none;
+      color: pink;
+      font-size: 2em;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <div id="error">
+      <h1>⚠ SYSTEM FAILURE ⚠</h1>
+      <p>Critical files are being deleted...</p>
+      <p>Please do NOT close this window.</p>
+
+      <div class="bar">
+        <div class="progress" id="progress"></div>
+      </div>
+    </div>
+
+    <div class="love" id="love">
+      ❤️ JUST KIDDING ❤️  
+      <p>You’ve been successfully pranked.</p>
+      <p>I love you 😘</p>
+    </div>
+  </div>
+
+  <script>
+    let progress = 0;
+    const bar = document.getElementById("progress");
+    const error = document.getElementById("error");
+    const love = document.getElementById("love");
+
+    const interval = setInterval(() => {
+      progress += Math.random() * 15;
+      bar.style.width = Math.min(progress, 100) + "%";
+
+      if (progress >= 100) {
+        clearInterval(interval);
+        setTimeout(() => {
+          error.style.display = "none";
+          love.style.display = "block";
+        }, 800);
+      }
+    }, 500);
+  </script>
+</body>
+</html>
